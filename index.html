@@ -69,6 +69,9 @@
   .badge .dot{width:8px; height:8px; border-radius:50%; background:var(--fitness); box-shadow:0 0 0 4px rgba(74,222,128,.15)}
   .hero h1{font-size:clamp(2.6rem, 7vw, 4.4rem); font-weight:800; margin-top:22px}
   .hero h1 .accent{color:var(--tech)}
+  .hero-id{display:flex;align-items:center;gap:22px;margin-top:22px;flex-wrap:wrap}
+  .hero-id .avatar{width:clamp(96px,18vw,132px);height:clamp(96px,18vw,132px);border-radius:50%;object-fit:cover;border:3px solid var(--tech);flex:none}
+  .hero-id h1{margin-top:0}
   .hero-role{
     font-family:"Outfit",sans-serif; font-size:clamp(1.25rem,3.4vw,1.8rem); font-weight:600;
     margin-top:6px; color:var(--text);
@@ -258,8 +261,13 @@
         <span class="badge"><span class="dot" aria-hidden="true"></span> Available for brand work</span>
         <span class="badge">San Antonio, TX</span>
       </div>
-      <h1>Amadou Fall<span class="accent">.</span></h1>
-      <p class="hero-role">UGC Creator <span class="sep">— San Antonio, TX</span></p>
+      <div class="hero-id">
+        <img class="avatar" src="profile.jpg" alt="Photo of Amadou Fall" width="132" height="132" />
+        <div>
+          <h1>Amadou Fall<span class="accent">.</span></h1>
+          <p class="hero-role">UGC Creator <span class="sep">— San Antonio, TX</span></p>
+        </div>
+      </div>
       <p class="pitch">Short-form video content for <strong>tech, apps, gadgets, fitness, and personal care</strong> that feels real and sells.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="mailto:amadou.ugc@gmail.com?subject=UGC%20project%20inquiry%20for%20Amadou%20Fall">Work with me</a>
