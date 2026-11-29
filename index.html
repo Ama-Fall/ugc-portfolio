@@ -60,6 +60,9 @@
   /* ---------- Hero ---------- */
   .hero{padding:56px 0 8px}
   .hero-top{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px}
+  .hero-photo{display:flex;justify-content:flex-end;margin-top:20px}
+  .hero-photo .avatar{width:clamp(180px,44vw,300px);height:clamp(180px,44vw,300px);border-radius:18px;object-fit:cover;-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent 100%);mask-image:linear-gradient(to bottom,#000 85%,transparent 100%)}
+
   .badge{
     display:inline-flex; align-items:center; gap:8px;
     border:1px solid var(--line-strong); border-radius:999px;
@@ -69,8 +72,6 @@
   .badge .dot{width:8px; height:8px; border-radius:50%; background:var(--fitness); box-shadow:0 0 0 4px rgba(74,222,128,.15)}
   .hero h1{font-size:clamp(2.6rem, 7vw, 4.4rem); font-weight:800; margin-top:22px}
   .hero h1 .accent{color:var(--tech)}
-  .hero-photo{display:flex;justify-content:flex-end;margin-top:20px}
-  .hero-photo .avatar{width:clamp(180px,44vw,300px);height:clamp(180px,44vw,300px);border-radius:18px;object-fit:cover;-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent 100%);mask-image:linear-gradient(to bottom,#000 85%,transparent 100%)}
   .hero-role{
     font-family:"Outfit",sans-serif; font-size:clamp(1.25rem,3.4vw,1.8rem); font-weight:600;
     margin-top:6px; color:var(--text);
@@ -189,6 +190,20 @@
   .niche-tech{color:var(--tech)} .niche-fitness{color:var(--fitness)}
   .niche-care{color:var(--care)} .niche-education{color:var(--edu)}
   .card-status{font-size:.83rem; color:var(--muted-2)}
+
+  .card-script{margin-top:8px; border-top:1px solid var(--line); padding-top:10px}
+  .card-script summary{
+    cursor:pointer; font-family:"Outfit",sans-serif; font-weight:600; font-size:.86rem;
+    color:var(--text); min-height:32px; display:flex; align-items:center; list-style:none;
+  }
+  .card-script summary::-webkit-details-marker{display:none}
+  .card-script summary::after{content:"+"; margin-left:auto; color:var(--muted); font-size:1.05rem; line-height:1}
+  .card-script[open ] summary::after{content:"\2013"}
+  .card-script blockquote{
+    margin:8px 0 2px; font-size:.86rem; line-height:1.55; color:var(--muted);
+    border-left:2px solid var(--line-strong); padding-left:10px;
+  }
+  .film-note{margin-top:8px; font-size:.8rem; color:var(--muted-2); font-style:italic}
   .empty{
     border:1px dashed var(--line-strong); border-radius:var(--radius);
     padding:36px 20px; text-align:center; color:var(--muted); display:none;
@@ -282,15 +297,15 @@
   <!-- ================= FILTER ================= -->
   <div class="filter-zone" id="videos">
     <div class="filter-inner">
-      <p class="filter-label" id="filter-label">Browse by niche, tap one to filter</p>
+      <p class="filter-label" id="filter-label">Browse by niche — tap one to filter</p>
       <div class="tabs" role="group" aria-labelledby="filter-label">
-        <button type="button" class="tab tab-all" data-filter-btn="all" aria-pressed="true">All Videos <span class="count">14</span></button>
-        <button type="button" class="tab tab-tech" data-filter-btn="tech" aria-pressed="false">Tech <span class="count">5</span></button>
+        <button type="button" class="tab tab-all" data-filter-btn="all" aria-pressed="true">All Videos <span class="count">12</span></button>
+        <button type="button" class="tab tab-tech" data-filter-btn="tech" aria-pressed="false">Tech <span class="count">3</span></button>
         <button type="button" class="tab tab-fitness" data-filter-btn="fitness" aria-pressed="false">Fitness &amp; Wellness <span class="count">3</span></button>
         <button type="button" class="tab tab-care" data-filter-btn="care" aria-pressed="false">Personal Care <span class="count">3</span></button>
         <button type="button" class="tab tab-education" data-filter-btn="education" aria-pressed="false">Education <span class="count">3</span></button>
       </div>
-      <p class="showing" id="showing" aria-live="polite">Showing <strong>all 14</strong> example videos.</p>
+      <p class="showing" id="showing" aria-live="polite">Showing <strong>all 12</strong> example videos.</p>
     </div>
   </div>
 
@@ -298,193 +313,212 @@
   <main class="wrap">
     <div class="grid-section">
       <div class="grid" id="grid">
-
-        <!-- TECH -->
-        <article class="card" data-niche="tech">
-          <div class="thumb thumb-tech">
-            <span class="thumb-format">Testimonial</span><span class="thumb-tag">Spec</span>
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">Honest, first person review style, filmed vertical for TikTok, Reels &amp; Shorts.</span>
-          </div>
-          <div class="card-body">
-            <p class="card-format">Testimonial</p>
-            <p class="card-niche niche-tech">Tech</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
-          </div>
-        </article>
-
-        <article class="card" data-niche="tech">
-          <div class="thumb thumb-tech">
-            <span class="thumb-format">Problem / Solution</span><span class="thumb-tag">Spec</span>
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">Opens on the pain point, lands on your product as the fix.</span>
-          </div>
-          <div class="card-body">
-            <p class="card-format">Problem / Solution</p>
-            <p class="card-niche niche-tech">Tech</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
-          </div>
-        </article>
-
-        <article class="card" data-niche="tech">
-          <div class="thumb thumb-tech">
-            <span class="thumb-format">Unboxing</span><span class="thumb-tag">Spec</span>
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">First open reaction and first impressions, straight out of the box.</span>
-          </div>
-          <div class="card-body">
-            <p class="card-format">Unboxing</p>
-            <p class="card-niche niche-tech">Tech</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
-          </div>
-        </article>
-
-        <article class="card" data-niche="tech">
-          <div class="thumb thumb-tech">
-            <span class="thumb-format">How To</span><span class="thumb-tag">Spec</span>
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">Step by step walkthrough that shows the product in real use.</span>
-          </div>
-          <div class="card-body">
-            <p class="card-format">How To</p>
-            <p class="card-niche niche-tech">Tech</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
-          </div>
-        </article>
-
-        <article class="card" data-niche="tech">
-          <div class="thumb thumb-tech">
-            <span class="thumb-format">Controversial Hook</span><span class="thumb-tag">Spec</span>
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">A bold opening line built to stop the scroll in the first two seconds.</span>
-          </div>
-          <div class="card-body">
-            <p class="card-format">Controversial Hook</p>
-            <p class="card-niche niche-tech">Tech</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
-          </div>
-        </article>
-
-        <!-- FITNESS & WELLNESS -->
         <article class="card" data-niche="fitness">
           <div class="thumb thumb-fitness">
-            <span class="thumb-format">Testimonial</span><span class="thumb-tag">Spec</span>
+            <span class="thumb-format">Tripod</span><span class="thumb-tag">Script ready</span>
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">Real talk review format for fitness and wellness products.</span>
+            <span class="thumb-note">&#8220;I don&#8217;t go to the gym without my tripod anymore, and this video is exactly why.&#8221;</span>
           </div>
           <div class="card-body">
-            <p class="card-format">Testimonial</p>
+            <p class="card-format">Tripod — Testimonial</p>
             <p class="card-niche niche-fitness">Fitness &amp; Wellness</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;I don&#8217;t go to the gym without my tripod anymore, and this video is exactly why. Before I got it, I was propping my phone against my water bottle or a bench, hoping it wouldn&#8217;t fall mid set. Now I just set it up, hit record, and focus on lifting. I can watch it back and actually check my form and my depth. It made filming easy, but it also made me train better. So now it&#8217;s in my gym bag every single time.&rdquo;</blockquote>
+            <p class="film-note">Filming note: show the tripod first for 2 seconds, then the lifts.</p>
+            </details>
           </div>
         </article>
 
         <article class="card" data-niche="fitness">
           <div class="thumb thumb-fitness">
-            <span class="thumb-format">Workout / How To</span><span class="thumb-tag">Spec</span>
+            <span class="thumb-format">Jump Rope</span><span class="thumb-tag">Script ready</span>
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">The product in action, mid workout, demo and routine in one.</span>
+            <span class="thumb-note">&#8220;I use this jump rope to warm up before every workout, and it only takes 2 minutes.&#8221;</span>
           </div>
           <div class="card-body">
-            <p class="card-format">Workout / How To</p>
+            <p class="card-format">Jump Rope — Workout / How-To</p>
             <p class="card-niche niche-fitness">Fitness &amp; Wellness</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;I use this jump rope to warm up before every workout, and it only takes 2 minutes. I do 30 seconds jumping, 15 seconds rest, and I repeat that 4 times. It gets my heart rate up, it wakes up my legs, and it helps my coordination before I start lifting. It is cheap, it fits in my gym bag, and I don&#8217;t need a lot of space for it. If you skip your warm up, start with this.&rdquo;</blockquote>
+            </details>
           </div>
         </article>
 
         <article class="card" data-niche="fitness">
           <div class="thumb thumb-fitness">
-            <span class="thumb-format">Problem / Solution</span><span class="thumb-tag">Spec</span>
+            <span class="thumb-format">Grip Strengthener</span><span class="thumb-tag">Script ready</span>
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">Starts with the struggle, ends with the product that helps.</span>
+            <span class="thumb-note">&#8220;My grip was always the first thing to give out on deadlifts.&#8221;</span>
           </div>
           <div class="card-body">
-            <p class="card-format">Problem / Solution</p>
+            <p class="card-format">Grip Strengthener — Problem / Solution</p>
             <p class="card-niche niche-fitness">Fitness &amp; Wellness</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
-          </div>
-        </article>
-
-        <!-- PERSONAL CARE -->
-        <article class="card" data-niche="care">
-          <div class="thumb thumb-care">
-            <span class="thumb-format">Testimonial</span><span class="thumb-tag">Spec</span>
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">Straight to camera review for grooming and personal care products.</span>
-          </div>
-          <div class="card-body">
-            <p class="card-format">Testimonial</p>
-            <p class="card-niche niche-care">Personal Care</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;My grip was always the first thing to give out on deadlifts. My legs could keep going, but my hands couldn&#8217;t hold the bar. So I started using this grip strengthener. I do 3 sets of 15 squeezes on each hand, and I use it when I&#8217;m just sitting around at home. Now I can hold the bar longer, and my grip doesn&#8217;t quit before my workout does.&rdquo;</blockquote>
+            </details>
           </div>
         </article>
 
         <article class="card" data-niche="care">
           <div class="thumb thumb-care">
-            <span class="thumb-format">Unboxing / First Impression</span><span class="thumb-tag">Spec</span>
+            <span class="thumb-format">CeraVe</span><span class="thumb-tag">Script ready</span>
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">Unbox, first use, and an honest first reaction, all in one take.</span>
+            <span class="thumb-note">&#8220;My skin used to feel really dry after the gym, especially my face.&#8221;</span>
           </div>
           <div class="card-body">
-            <p class="card-format">Unboxing / First Impression</p>
+            <p class="card-format">CeraVe — Testimonial</p>
             <p class="card-niche niche-care">Personal Care</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;My skin used to feel really dry after the gym, especially my face. I started using CeraVe after I shower. I wash my face, then I put this on. It feels light, it doesn&#8217;t feel greasy, and it doesn&#8217;t have a strong smell. I use it in the morning and at night, and my skin just feels normal now. It is simple, and that is why I stuck with it.&rdquo;</blockquote>
+            </details>
           </div>
         </article>
 
         <article class="card" data-niche="care">
           <div class="thumb thumb-care">
-            <span class="thumb-format">Before / After</span><span class="thumb-tag">Spec</span>
+            <span class="thumb-format">Leave-In Conditioner</span><span class="thumb-tag">Script ready</span>
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">Side by side format that lets the result speak for itself.</span>
+            <span class="thumb-note">&#8220;My hair used to feel dry and hard to comb after a shower.&#8221;</span>
           </div>
           <div class="card-body">
-            <p class="card-format">Before / After</p>
+            <p class="card-format">Leave-In Conditioner — First Impression</p>
             <p class="card-niche niche-care">Personal Care</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;My hair used to feel dry and hard to comb after a shower. I tried this leave-in conditioner, and I put a little bit in while my hair is still damp. I comb it through, and it feels a lot softer and a lot easier to manage. It doesn&#8217;t feel heavy, and it doesn&#8217;t leave my hair looking greasy. I use it after every wash now.&rdquo;</blockquote>
+            </details>
           </div>
         </article>
 
-        <!-- EDUCATION -->
-        <article class="card" data-niche="education">
-          <div class="thumb thumb-education">
-            <span class="thumb-format">Testimonial</span><span class="thumb-tag">Spec</span>
+        <article class="card" data-niche="care">
+          <div class="thumb thumb-care">
+            <span class="thumb-format">Castor Oil</span><span class="thumb-tag">Script ready</span>
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">Student perspective review for learning apps and study tools.</span>
+            <span class="thumb-note">&#8220;I started using castor oil on my hair a few times a week.&#8221;</span>
           </div>
           <div class="card-body">
-            <p class="card-format">Testimonial</p>
-            <p class="card-niche niche-education">Education</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
-          </div>
-        </article>
-
-        <article class="card" data-niche="education">
-          <div class="thumb thumb-education">
-            <span class="thumb-format">How To</span><span class="thumb-tag">Spec</span>
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">A clear walkthrough that teaches while it demos the product.</span>
-          </div>
-          <div class="card-body">
-            <p class="card-format">How To</p>
-            <p class="card-niche niche-education">Education</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
+            <p class="card-format">Castor Oil — Before / After</p>
+            <p class="card-niche niche-care">Personal Care</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;I started using castor oil on my hair a few times a week. I put a little bit in my hands, I rub it in, and I leave it in for a while before I wash it out. A little goes a long way, so I don&#8217;t use a lot. My hair feels softer and thicker, and it is easier to style after. This is just part of my routine now.&rdquo;</blockquote>
+            </details>
           </div>
         </article>
 
         <article class="card" data-niche="education">
           <div class="thumb thumb-education">
-            <span class="thumb-format">Problem / Solution</span><span class="thumb-tag">Spec</span>
+            <span class="thumb-format">Planner</span><span class="thumb-tag">Script ready</span>
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="thumb-note">The study struggle first, then the tool that fixes it.</span>
+            <span class="thumb-note">&#8220;I used to forget assignments until the night before they were due.&#8221;</span>
           </div>
           <div class="card-body">
-            <p class="card-format">Problem / Solution</p>
+            <p class="card-format">Planner — How-To</p>
             <p class="card-niche niche-education">Education</p>
-            <p class="card-status">Spec video slot, ready to film for your product</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;I used to forget assignments until the night before they were due. Now I use this planner every Sunday night. I write down my classes, my work shifts, my gym days, and every due date for the week. Then I check it every morning before I start my day. It takes me 5 minutes, and I don&#8217;t miss things like I used to.&rdquo;</blockquote>
+            </details>
           </div>
         </article>
 
+        <article class="card" data-niche="education">
+          <div class="thumb thumb-education">
+            <span class="thumb-format">Budget Tracker</span><span class="thumb-tag">Script ready</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">&#8220;I had no idea where my money was going.&#8221;</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Budget Tracker — Problem / Solution</p>
+            <p class="card-niche niche-education">Education</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;I had no idea where my money was going. I would get paid, and then it was just gone. So I started using this budget tracker. I write down what I spend on food, gas, and everything else. At the end of the week I can actually see it. It helps me save a little bit, and it helps me stop spending on stuff I don&#8217;t need.&rdquo;</blockquote>
+            </details>
+          </div>
+        </article>
+
+        <article class="card" data-niche="education">
+          <div class="thumb thumb-education">
+            <span class="thumb-format">Bed Desk</span><span class="thumb-tag">Script ready</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">&#8220;I do most of my studying in bed, and my laptop used to slide everywhere.&#8221;</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Bed Desk — Testimonial</p>
+            <p class="card-niche niche-education">Education</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;I do most of my studying in bed, and my laptop used to slide everywhere. This bed desk fixed that. It keeps my laptop steady, I have space for my notebook next to it, and I can sit up straight while I work. I use it for Canvas, for notes, for writing, for everything. If you study in bed like me, you need one of these.&rdquo;</blockquote>
+            </details>
+          </div>
+        </article>
+
+        <article class="card" data-niche="tech">
+          <div class="thumb thumb-tech">
+            <span class="thumb-format">Laptop</span><span class="thumb-tag">Script ready</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">&#8220;This is the laptop I take everywhere for school.&#8221;</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Laptop — Testimonial</p>
+            <p class="card-niche niche-tech">Tech</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;This is the laptop I take everywhere for school. It is light, it flips around, and I use it for Canvas, for notes, for writing, and for editing my videos. It handles all of that without slowing down on me. I take it to class, I take it home, I take it everywhere. It is the one piece of tech I use every single day.&rdquo;</blockquote>
+            </details>
+          </div>
+        </article>
+
+        <article class="card" data-niche="tech">
+          <div class="thumb thumb-tech">
+            <span class="thumb-format">Google Calendar</span><span class="thumb-tag">Script ready</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">&#8220;My week used to feel all over the place.&#8221;</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Google Calendar — How-To</p>
+            <p class="card-niche niche-tech">Tech</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;My week used to feel all over the place. Now I put everything in Google Calendar. My classes, my work shifts, my gym days, my deadlines, all of it. It reminds me before something is coming up, so I am not rushing at the last minute. I check it every morning, and it keeps my whole week in one place.&rdquo;</blockquote>
+            </details>
+          </div>
+        </article>
+
+        <article class="card" data-niche="tech">
+          <div class="thumb thumb-tech">
+            <span class="thumb-format">CapCut</span><span class="thumb-tag">Script ready</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">&#8220;This is how I edit all my videos on my phone.&#8221;</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">CapCut — How-To</p>
+            <p class="card-niche niche-tech">Tech</p>
+            <p class="card-status">~25 sec · Script ready to film</p>
+            <details class="card-script">
+              <summary>Read the script</summary>
+              <blockquote>&ldquo;This is how I edit all my videos on my phone. I cut my clips, I add my voiceover, I add captions, and it is all in one app. I learned how to use it in a day, and I didn&#8217;t need a laptop or any other app to finish a video. If you want to start making videos, start here. It is free to start, and it does everything I need.&rdquo;</blockquote>
+            </details>
+          </div>
+        </article>
+
+      
       </div>
       <div class="empty" id="empty">No videos in this niche yet.</div>
     </div>
@@ -512,7 +546,7 @@
         </div>
         <div class="service" style="--svc:var(--care)">
           <h3>Paid Ad Creatives</h3>
-          <p>Hook driven ad variants built for testing, multiple angles and openings so you can find what converts.</p>
+          <p>Hook driven ad variants built for testing — multiple angles and openings so you can find what converts.</p>
         </div>
         <div class="service" style="--svc:var(--edu)">
           <h3>Script Writing</h3>
@@ -528,7 +562,7 @@
     <!-- ================= CONTACT ================= -->
     <section class="contact" aria-labelledby="contact-h">
       <h2 id="contact-h">Let's work together</h2>
-      <p>Tell me about your product, your timeline, and the formats you need, I'll get back to you with next steps.</p>
+      <p>Tell me about your product, your timeline, and the formats you need — I'll get back to you with next steps.</p>
       <a class="email" href="mailto:amadou.ugc@gmail.com?subject=UGC%20project%20inquiry%20for%20Amadou%20Fall">amadou.ugc@gmail.com</a>
       <div>
         <a class="btn btn-primary" href="mailto:amadou.ugc@gmail.com?subject=UGC%20project%20inquiry%20for%20Amadou%20Fall">Work with me</a>
@@ -537,7 +571,7 @@
     </section>
 
     <footer>
-      <p>Amadou Fall, UGC Creator · San Antonio, TX</p>
+      <p>Amadou Fall — UGC Creator · San Antonio, TX</p>
       <p class="f-niches">Tech · Fitness &amp; Wellness · Personal Care · Education</p>
     </footer>
   </main>
@@ -549,8 +583,8 @@
   var showing = document.getElementById('showing');
   var empty = document.getElementById('empty');
   var labels = {
-    all: 'all 14',
-    tech: 'Tech — 5',
+    all: 'all 12',
+    tech: 'Tech — 3',
     fitness: 'Fitness & Wellness — 3',
     care: 'Personal Care — 3',
     education: 'Education — 3'
