@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Amadou Fall — UGC Creator</title>
+<meta name="description" content="Amadou Fall, UGC Creator in San Antonio, TX. Short-form video content for tech, apps, gadgets, fitness, and personal care that feels real and sells." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#07080d;
+    --bg-2:#0b0e1a;
+    --navy:#101830;
+    --card:#12141f;
+    --card-2:#171a29;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.16);
+    --text:#f4f5f9;
+    --muted:#a7adc2;
+    --muted-2:#7d8499;
+    --tech:#a78bfa;
+    --tech-deep:#7c3aed;
+    --fitness:#4ade80;
+    --fitness-deep:#16a34a;
+    --care:#2dd4bf;
+    --care-deep:#0ea5b7;
+    --edu:#fbbf24;
+    --edu-deep:#d97706;
+    --radius:18px;
+    --glow:rgba(124,58,237,.16);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 480px at 85% -80px, var(--glow), transparent 60%),
+      radial-gradient(700px 420px at -120px 30%, rgba(14,165,183,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg-2), var(--bg) 420px);
+    color:var(--text);
+    font-family:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    transition:background .4s ease;
+    -webkit-font-smoothing:antialiased;
+  }
+  body[data-filter="tech"]{--glow:rgba(124,58,237,.20)}
+  body[data-filter="fitness"]{--glow:rgba(22,163,74,.18)}
+  body[data-filter="care"]{--glow:rgba(14,165,183,.18)}
+  body[data-filter="education"]{--glow:rgba(217,119,6,.16)}
+  h1,h2,h3{font-family:"Outfit", "DM Sans", sans-serif; margin:0; line-height:1.12; letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:56px 0 8px}
+  .hero-top{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line-strong); border-radius:999px;
+    padding:7px 14px; font-size:.82rem; font-weight:600; color:var(--muted);
+    background:rgba(255,255,255,.03);
+  }
+  .badge .dot{width:8px; height:8px; border-radius:50%; background:var(--fitness); box-shadow:0 0 0 4px rgba(74,222,128,.15)}
+  .hero h1{font-size:clamp(2.6rem, 7vw, 4.4rem); font-weight:800; margin-top:22px}
+  .hero h1 .accent{color:var(--tech)}
+  .hero-role{
+    font-family:"Outfit",sans-serif; font-size:clamp(1.25rem,3.4vw,1.8rem); font-weight:600;
+    margin-top:6px; color:var(--text);
+  }
+  .hero-role .sep{color:var(--muted-2); font-weight:500}
+  .pitch{
+    margin-top:18px; max-width:620px; font-size:clamp(1.02rem,2.4vw,1.2rem); color:var(--muted);
+  }
+  .pitch strong{color:var(--text); font-weight:600}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    min-height:50px; padding:12px 24px; border-radius:999px;
+    font-family:"Outfit",sans-serif; font-weight:700; font-size:1rem; text-decoration:none;
+    border:1px solid transparent; cursor:pointer;
+  }
+  .btn-primary{background:#fff; color:#0a0c14}
+  .btn-primary:hover{background:#e8eaf2}
+  .btn-ghost{background:transparent; color:var(--text); border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.4)}
+  .niche-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:30px}
+  .niche-chips span{
+    font-size:.8rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    padding:6px 12px; border-radius:999px; border:1px solid var(--line);
+  }
+  .chip-tech{color:var(--tech)} .chip-fitness{color:var(--fitness)}
+  .chip-care{color:var(--care)} .chip-edu{color:var(--edu)}
+
+  /* ---------- Filter bar ---------- */
+  .filter-zone{position:sticky; top:0; z-index:20; margin-top:44px;
+    background:linear-gradient(180deg, rgba(7,8,13,.96), rgba(7,8,13,.88));
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .filter-inner{max-width:1120px; margin:0 auto; padding:14px 20px}
+  .filter-label{font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted-2); margin-bottom:10px}
+  .tabs{display:flex; flex-wrap:wrap; gap:9px}
+  .tab{
+    --tab-accent:#fff;
+    display:inline-flex; align-items:center; gap:8px;
+    min-height:46px; padding:10px 18px; border-radius:999px;
+    background:var(--card); color:var(--muted);
+    border:1px solid var(--line);
+    font-family:"Outfit",sans-serif; font-size:.95rem; font-weight:600; cursor:pointer;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .tab .count{
+    font-family:"DM Sans",sans-serif; font-size:.75rem; font-weight:700;
+    background:rgba(255,255,255,.08); color:var(--muted);
+    border-radius:999px; padding:2px 8px;
+  }
+  .tab:hover{color:var(--text); border-color:var(--line-strong)}
+  .tab:focus-visible{outline:2px solid var(--tab-accent); outline-offset:2px}
+  .tab[aria-pressed="true"]{
+    background:var(--tab-accent); border-color:var(--tab-accent); color:#0a0c14;
+  }
+  .tab[aria-pressed="true"] .count{background:rgba(0,0,0,.14); color:#0a0c14}
+  .tab-all{--tab-accent:#ffffff}
+  .tab-tech{--tab-accent:var(--tech)}
+  .tab-fitness{--tab-accent:var(--fitness)}
+  .tab-care{--tab-accent:var(--care)}
+  .tab-education{--tab-accent:var(--edu)}
+  .showing{margin-top:12px; font-size:.9rem; color:var(--muted)}
+  .showing strong{color:var(--text)}
+
+  /* ---------- Video grid ---------- */
+  .grid-section{padding:30px 0 8px}
+  .grid{
+    display:grid; gap:18px;
+    grid-template-columns:repeat(auto-fill, minmax(215px, 1fr));
+  }
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+  .card[hidden]{display:none}
+  .thumb{
+    position:relative; aspect-ratio:9/16; max-height:430px; width:100%;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .thumb::after{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.14), transparent 55%);
+    pointer-events:none;
+  }
+  .thumb-tech{background:linear-gradient(165deg, #2e1065 0%, #4c1d95 52%, #17102e 100%)}
+  .thumb-fitness{background:linear-gradient(165deg, #052e16 0%, #15803d 55%, #0b1f12 100%)}
+  .thumb-care{background:linear-gradient(165deg, #083344 0%, #0e7490 48%, #155e75 78%, #0a1a24 100%)}
+  .thumb-education{background:linear-gradient(165deg, #451a03 0%, #b45309 55%, #241505 100%)}
+  .thumb-format{
+    position:absolute; top:14px; left:14px; right:72px;
+    font-family:"Outfit",sans-serif; font-weight:700; font-size:1.02rem; line-height:1.25;
+    text-shadow:0 1px 8px rgba(0,0,0,.35);
+  }
+  .thumb-tag{
+    position:absolute; top:14px; right:14px;
+    font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    background:rgba(0,0,0,.38); border:1px solid rgba(255,255,255,.22);
+    padding:4px 9px; border-radius:999px;
+  }
+  .play{
+    width:68px; height:68px; border-radius:50%;
+    background:rgba(255,255,255,.96); color:#0a0c14;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+  .play svg{width:26px; height:26px; margin-left:3px}
+  .thumb-note{
+    position:absolute; left:14px; right:14px; bottom:14px;
+    font-size:.8rem; color:rgba(255,255,255,.85); line-height:1.4;
+  }
+  .card-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:5px}
+  .card-format{font-family:"Outfit",sans-serif; font-weight:700; font-size:1rem}
+  .card-niche{font-size:.85rem; font-weight:600}
+  .niche-tech{color:var(--tech)} .niche-fitness{color:var(--fitness)}
+  .niche-care{color:var(--care)} .niche-education{color:var(--edu)}
+  .card-status{font-size:.83rem; color:var(--muted-2)}
+  .empty{
+    border:1px dashed var(--line-strong); border-radius:var(--radius);
+    padding:36px 20px; text-align:center; color:var(--muted); display:none;
+  }
+
+  /* ---------- Sections ---------- */
+  section.block{padding:52px 0 0}
+  .block h2{font-size:clamp(1.6rem,4vw,2.1rem); font-weight:700}
+  .block .lede{margin-top:10px; color:var(--muted); max-width:640px}
+  .services{display:grid; gap:14px; margin-top:24px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .service{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px;
+  }
+  .service h3{font-size:1.05rem; font-weight:700; display:flex; align-items:center; gap:10px}
+  .service h3::before{content:""; width:9px; height:9px; border-radius:3px; background:var(--svc,#fff); flex:none}
+  .service p{margin-top:8px; font-size:.92rem; color:var(--muted)}
+  .about-box{
+    margin-top:24px; background:linear-gradient(160deg, var(--navy), var(--card));
+    border:1px solid var(--line); border-radius:var(--radius); padding:26px;
+    color:var(--muted); max-width:760px;
+  }
+  .about-box strong{color:var(--text)}
+
+  /* ---------- Contact ---------- */
+  .contact{
+    margin:56px 0 0; border-radius:22px; padding:38px 28px;
+    background:linear-gradient(150deg, #1b1040 0%, #101830 45%, #062a2e 100%);
+    border:1px solid var(--line-strong); text-align:center;
+  }
+  .contact h2{font-size:clamp(1.7rem,4.5vw,2.4rem); font-weight:800}
+  .contact p{margin:12px auto 0; color:#c6cbdd; max-width:520px}
+  .contact .email{
+    display:inline-block; margin-top:20px; font-family:"Outfit",sans-serif;
+    font-size:clamp(1.05rem,3.4vw,1.35rem); font-weight:700; color:#fff;
+    text-decoration:underline; text-underline-offset:5px; padding:8px 4px; min-height:44px;
+  }
+  .contact .btn{margin-top:14px}
+  .rates{margin-top:16px; font-size:.9rem; color:#9aa1b8}
+  footer{padding:34px 0 44px; text-align:center; color:var(--muted-2); font-size:.85rem}
+  footer .f-niches{margin-top:6px}
+
+  @media (max-width:560px){
+    .hero{padding-top:38px}
+    .grid{grid-template-columns:repeat(2, 1fr); gap:12px}
+    .thumb{max-height:none}
+    .thumb-format{font-size:.88rem; top:10px; left:10px; right:10px}
+    .thumb-tag{display:none}
+    .thumb-note{display:none}
+    .play{width:52px; height:52px}
+    .play svg{width:20px; height:20px}
+    .card-body{padding:11px 12px 13px}
+    .card-format{font-size:.9rem}
+    .tabs{gap:8px}
+    .tab{padding:10px 14px; font-size:.9rem}
+    .contact{padding:32px 20px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body data-filter="all">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge"><span class="dot" aria-hidden="true"></span> Available for brand work</span>
+        <span class="badge">San Antonio, TX</span>
+      </div>
+      <h1>Amadou Fall<span class="accent">.</span></h1>
+      <p class="hero-role">UGC Creator <span class="sep">— San Antonio, TX</span></p>
+      <p class="pitch">Short-form video content for <strong>tech, apps, gadgets, fitness, and personal care</strong> that feels real and sells.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:amadou.ugc@gmail.com?subject=UGC%20project%20inquiry%20for%20Amadou%20Fall">Work with me</a>
+        <a class="btn btn-ghost" href="#videos">Watch example videos</a>
+      </div>
+      <div class="niche-chips" aria-label="Content niches">
+        <span class="chip-tech">Tech</span>
+        <span class="chip-fitness">Fitness &amp; Wellness</span>
+        <span class="chip-care">Personal Care</span>
+        <span class="chip-edu">Education</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= FILTER ================= -->
+  <div class="filter-zone" id="videos">
+    <div class="filter-inner">
+      <p class="filter-label" id="filter-label">Browse by niche — tap one to filter</p>
+      <div class="tabs" role="group" aria-labelledby="filter-label">
+        <button type="button" class="tab tab-all" data-filter-btn="all" aria-pressed="true">All Videos <span class="count">14</span></button>
+        <button type="button" class="tab tab-tech" data-filter-btn="tech" aria-pressed="false">Tech <span class="count">5</span></button>
+        <button type="button" class="tab tab-fitness" data-filter-btn="fitness" aria-pressed="false">Fitness &amp; Wellness <span class="count">3</span></button>
+        <button type="button" class="tab tab-care" data-filter-btn="care" aria-pressed="false">Personal Care <span class="count">3</span></button>
+        <button type="button" class="tab tab-education" data-filter-btn="education" aria-pressed="false">Education <span class="count">3</span></button>
+      </div>
+      <p class="showing" id="showing" aria-live="polite">Showing <strong>all 14</strong> example videos.</p>
+    </div>
+  </div>
+
+  <!-- ================= VIDEO GRID ================= -->
+  <main class="wrap">
+    <div class="grid-section">
+      <div class="grid" id="grid">
+
+        <!-- TECH -->
+        <article class="card" data-niche="tech">
+          <div class="thumb thumb-tech">
+            <span class="thumb-format">Testimonial</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">Honest, first-person review style — filmed vertical for TikTok, Reels &amp; Shorts.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Testimonial</p>
+            <p class="card-niche niche-tech">Tech</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <article class="card" data-niche="tech">
+          <div class="thumb thumb-tech">
+            <span class="thumb-format">Problem / Solution</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">Opens on the pain point, lands on your product as the fix.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Problem / Solution</p>
+            <p class="card-niche niche-tech">Tech</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <article class="card" data-niche="tech">
+          <div class="thumb thumb-tech">
+            <span class="thumb-format">Unboxing</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">First-open reaction and first impressions, straight out of the box.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Unboxing</p>
+            <p class="card-niche niche-tech">Tech</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <article class="card" data-niche="tech">
+          <div class="thumb thumb-tech">
+            <span class="thumb-format">How-To</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">Step-by-step walkthrough that shows the product in real use.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">How-To</p>
+            <p class="card-niche niche-tech">Tech</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <article class="card" data-niche="tech">
+          <div class="thumb thumb-tech">
+            <span class="thumb-format">Controversial Hook</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">A bold opening line built to stop the scroll in the first two seconds.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Controversial Hook</p>
+            <p class="card-niche niche-tech">Tech</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <!-- FITNESS & WELLNESS -->
+        <article class="card" data-niche="fitness">
+          <div class="thumb thumb-fitness">
+            <span class="thumb-format">Testimonial</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">Real-talk review format for fitness and wellness products.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Testimonial</p>
+            <p class="card-niche niche-fitness">Fitness &amp; Wellness</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <article class="card" data-niche="fitness">
+          <div class="thumb thumb-fitness">
+            <span class="thumb-format">Workout / How-To</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">The product in action, mid-workout — demo and routine in one.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Workout / How-To</p>
+            <p class="card-niche niche-fitness">Fitness &amp; Wellness</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <article class="card" data-niche="fitness">
+          <div class="thumb thumb-fitness">
+            <span class="thumb-format">Problem / Solution</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">Starts with the struggle, ends with the product that helps.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Problem / Solution</p>
+            <p class="card-niche niche-fitness">Fitness &amp; Wellness</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <!-- PERSONAL CARE -->
+        <article class="card" data-niche="care">
+          <div class="thumb thumb-care">
+            <span class="thumb-format">Testimonial</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">Straight-to-camera review for grooming and personal care products.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Testimonial</p>
+            <p class="card-niche niche-care">Personal Care</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <article class="card" data-niche="care">
+          <div class="thumb thumb-care">
+            <span class="thumb-format">Unboxing / First Impression</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">Unbox, first use, and an honest first reaction — all in one take.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Unboxing / First Impression</p>
+            <p class="card-niche niche-care">Personal Care</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <article class="card" data-niche="care">
+          <div class="thumb thumb-care">
+            <span class="thumb-format">Before / After</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">Side-by-side format that lets the result speak for itself.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Before / After</p>
+            <p class="card-niche niche-care">Personal Care</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <!-- EDUCATION -->
+        <article class="card" data-niche="education">
+          <div class="thumb thumb-education">
+            <span class="thumb-format">Testimonial</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">Student-perspective review for learning apps and study tools.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Testimonial</p>
+            <p class="card-niche niche-education">Education</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <article class="card" data-niche="education">
+          <div class="thumb thumb-education">
+            <span class="thumb-format">How-To</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">A clear walkthrough that teaches while it demos the product.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">How-To</p>
+            <p class="card-niche niche-education">Education</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+        <article class="card" data-niche="education">
+          <div class="thumb thumb-education">
+            <span class="thumb-format">Problem / Solution</span><span class="thumb-tag">Spec</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="thumb-note">The study struggle first — then the tool that fixes it.</span>
+          </div>
+          <div class="card-body">
+            <p class="card-format">Problem / Solution</p>
+            <p class="card-niche niche-education">Education</p>
+            <p class="card-status">Spec video slot — ready to film for your product</p>
+          </div>
+        </article>
+
+      </div>
+      <div class="empty" id="empty">No videos in this niche yet.</div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="block" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <div class="about-box">
+        <p>I'm <strong>Amadou Fall</strong>, a UGC creator based in <strong>San Antonio, TX</strong>. I make short-form videos — testimonials, unboxings, how-tos, and problem/solution ads — across <strong>tech, fitness &amp; wellness, personal care, and education</strong>. Every video is filmed vertical, hook-first, and made to feel like a real recommendation, not an ad read.</p>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="block" aria-labelledby="services-h">
+      <h2 id="services-h">Services</h2>
+      <p class="lede">Everything a brand needs to launch, test, and scale short-form creative.</p>
+      <div class="services">
+        <div class="service" style="--svc:var(--tech)">
+          <h3>UGC Videos</h3>
+          <p>Finished, ready-to-post vertical videos in the format that fits your product — testimonial, unboxing, how-to, and more.</p>
+        </div>
+        <div class="service" style="--svc:var(--fitness)">
+          <h3>Organic Content</h3>
+          <p>Native-feeling content made for your brand's own TikTok, Reels, and Shorts feeds.</p>
+        </div>
+        <div class="service" style="--svc:var(--care)">
+          <h3>Paid Ad Creatives</h3>
+          <p>Hook-driven ad variants built for testing — multiple angles and openings so you can find what converts.</p>
+        </div>
+        <div class="service" style="--svc:var(--edu)">
+          <h3>Script Writing</h3>
+          <p>Scripts and hooks written for your product, ready for me to film or for your own team to use.</p>
+        </div>
+        <div class="service" style="--svc:#e2e8f0">
+          <h3>Raw Footage</h3>
+          <p>Unedited clips delivered as filmed, so your team can cut, caption, and reuse the footage your way.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Let's work together</h2>
+      <p>Tell me about your product, your timeline, and the formats you need — I'll get back to you with next steps.</p>
+      <a class="email" href="mailto:amadou.ugc@gmail.com?subject=UGC%20project%20inquiry%20for%20Amadou%20Fall">amadou.ugc@gmail.com</a>
+      <div>
+        <a class="btn btn-primary" href="mailto:amadou.ugc@gmail.com?subject=UGC%20project%20inquiry%20for%20Amadou%20Fall">Work with me</a>
+      </div>
+      <p class="rates">Rates on request</p>
+    </section>
+
+    <footer>
+      <p>Amadou Fall — UGC Creator · San Antonio, TX</p>
+      <p class="f-niches">Tech · Fitness &amp; Wellness · Personal Care · Education</p>
+    </footer>
+  </main>
+
+<script>
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter-btn]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-niche]'));
+  var showing = document.getElementById('showing');
+  var empty = document.getElementById('empty');
+  var labels = {
+    all: 'all 14',
+    tech: 'Tech — 5',
+    fitness: 'Fitness & Wellness — 3',
+    care: 'Personal Care — 3',
+    education: 'Education — 3'
+  };
+
+  function applyFilter(filter) {
+    var visible = 0;
+    cards.forEach(function (card) {
+      var show = filter === 'all' || card.getAttribute('data-niche') === filter;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-filter-btn') === filter ? 'true' : 'false');
+    });
+    document.body.setAttribute('data-filter', filter);
+    showing.innerHTML = 'Showing <strong>' + labels[filter] + '</strong> example video' + (visible === 1 ? '' : 's') + '.';
+    empty.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyFilter(btn.getAttribute('data-filter-btn'));
+    });
+  });
+})();
+</script>
+</body>
+</html>
